@@ -1,31 +1,23 @@
-/* Global Styling */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background-color: #101014;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-/* Main Container */
+/* Main App */
 .container {
-  width: 90%;
-  max-width: 1400px;
+  width: 92%;
+  max-width: 1450px;
   margin: auto;
-  padding: 40px 0;
-  text-align: center;
+  padding: 50px 0;
 }
 
-/* Heading */
+/* Header */
 .container h1 {
-  font-size: 38px;
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 35px;
+  color: #ffffff;
+  letter-spacing: -1px;
+}
+
+.container h1 span {
   color: #f5c518;
-  margin-bottom: 30px;
-  letter-spacing: 1px;
 }
 
 /* Search Form */
@@ -34,126 +26,162 @@ form {
   justify-content: center;
   align-items: center;
   gap: 12px;
-  margin-bottom: 30px;
+  max-width: 650px;
+  margin: 0 auto 40px;
 }
 
-/* Search Input */
-input {
-  width: 350px;
-  padding: 14px 18px;
-  border: 2px solid #333;
-  border-radius: 8px;
-  background-color: #1c1c24;
-  color: white;
+form input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 20px;
+  background: #1b1b23;
+  color: #ffffff;
+  border: 1px solid #33333f;
+  border-radius: 12px;
   font-size: 16px;
-  outline: none;
-  transition: 0.3s;
+  transition: 0.3s ease;
 }
 
-input:focus {
+form input:focus {
+  outline: none;
   border-color: #f5c518;
+  box-shadow: 0 0 12px rgba(245, 197, 24, 0.15);
+}
+
+form input::placeholder {
+  color: #888;
 }
 
 /* Search Button */
-button {
-  padding: 14px 25px;
-  background-color: #f5c518;
-  color: #111;
+form button {
+  padding: 15px 28px;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
+  background: #f5c518;
+  color: #111;
+  font-weight: 700;
   font-size: 16px;
-  font-weight: bold;
   cursor: pointer;
-  transition: 0.3s;
+  transition: 0.3s ease;
 }
 
-button:hover {
-  background-color: #e0ae00;
-  transform: scale(1.05);
+form button:hover {
+  background: #ffda44;
+  transform: translateY(-2px);
 }
 
-/* Loading and Error */
+form button:active {
+  transform: scale(0.96);
+}
+
+/* Loading */
 .container h2 {
   margin-bottom: 10px;
 }
 
+/* Error */
 .container h3 {
-  color: #ff5555;
+  text-align: center;
+  color: #ff6b6b;
   margin: 20px 0;
 }
 
 /* Movie Grid */
 .movie-List {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 25px;
-  margin-top: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  margin-top: 35px;
 }
 
 /* Movie Card */
 .movie {
-  background-color: #1c1c24;
-  border-radius: 12px;
-  padding: 15px;
+  background: #1b1b23;
+  border: 1px solid #2c2c36;
+  border-radius: 16px;
   overflow: hidden;
-  transition: 0.3s ease;
-  border: 1px solid #303039;
+  transition: all 0.35s ease;
+  cursor: pointer;
 }
 
 .movie:hover {
   transform: translateY(-8px);
   border-color: #f5c518;
-  box-shadow: 0 8px 25px rgba(245, 197, 24, 0.15);
+  box-shadow: 0 12px 30px rgba(245, 197, 24, 0.12);
 }
 
-/* Movie Poster */
+/* Poster */
 .movie img {
+  display: block;
   width: 100%;
-  height: 280px;
+  height: 330px;
   object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 15px;
+  background: #252530;
+  transition: transform 0.4s ease;
 }
 
-/* Movie Title */
-.movie h2 {
-  font-size: 19px;
-  color: #f5c518;
-  margin-bottom: 12px;
+.movie:hover img {
+  transform: scale(1.03);
 }
 
 /* Movie Details */
-.movie p {
-  color: #b5b5b5;
-  font-size: 14px;
-  margin: 7px 0;
+.movie h2 {
+  color: #f5c518;
+  font-size: 20px;
+  margin: 16px 15px 8px;
+  line-height: 1.4;
 }
 
-/* Responsive Design */
-@media (max-width: 600px) {
+.movie p {
+  color: #aaa;
+  font-size: 14px;
+  margin: 0 15px 18px;
+}
+
+/* Empty state */
+.empty {
+  text-align: center;
+  color: #888;
+  margin-top: 30px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
   .container {
     width: 95%;
-    padding: 25px 0;
+    padding: 35px 0;
   }
 
   .container h1 {
-    font-size: 28px;
+    font-size: 2.2rem;
+  }
+
+  .movie-List {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .movie img {
+    height: 270px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container h1 {
+    font-size: 1.8rem;
   }
 
   form {
     flex-direction: column;
   }
 
-  input {
-    width: 100%;
-  }
-
-  button {
+  form input,
+  form button {
     width: 100%;
   }
 
   .movie-List {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
@@ -163,5 +191,10 @@ button:hover {
 
   .movie h2 {
     font-size: 15px;
+    margin: 12px 10px 6px;
+  }
+
+  .movie p {
+    margin: 0 10px 14px;
   }
 }
