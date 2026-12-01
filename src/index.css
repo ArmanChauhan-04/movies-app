@@ -1,38 +1,39 @@
-/* Reset */
+/* RESET */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Root */
+/* HTML */
 html {
   scroll-behavior: smooth;
 }
 
+/* BODY */
 body {
   min-height: 100vh;
-  background: #0f0f14;
+  background: #101014;
   color: #ffffff;
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* Root container */
+/* ROOT */
 #root {
   min-height: 100vh;
 }
 
-/* Scrollbar */
+/* SCROLLBAR */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f0f14;
+  background: #101014;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #444;
+  background: #333;
   border-radius: 10px;
 }
 
@@ -40,7 +41,7 @@ body {
   background: #f5c518;
 }
 
-/* Selection */
+/* SELECTION */
 ::selection {
   background: #f5c518;
   color: #111;
